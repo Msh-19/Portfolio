@@ -37,6 +37,39 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  /* Canvas ink as "r g b", so JS can add its own alpha */
+  --ink: 21 18 15;
+  color-scheme: light;
+}
+
+.dark {
+  --background: oklch(0.155 0.006 60);
+  --foreground: oklch(0.94 0.006 90);
+  --card: oklch(0.19 0.007 60);
+  --card-foreground: oklch(0.94 0.006 90);
+  --popover: oklch(0.19 0.007 60);
+  --popover-foreground: oklch(0.94 0.006 90);
+  --primary: oklch(0.94 0.006 90);
+  --primary-foreground: oklch(0.155 0.006 60);
+  --secondary: oklch(0.22 0.007 60);
+  --secondary-foreground: oklch(0.94 0.006 90);
+  --muted: oklch(0.22 0.007 60);
+  --muted-foreground: oklch(0.7 0.015 70);
+  --accent: oklch(0.25 0.008 60);
+  --accent-foreground: oklch(0.94 0.006 90);
+  --destructive: oklch(0.65 0.2 27);
+  --destructive-foreground: oklch(0.65 0.2 27);
+  --border: oklch(0.3 0.008 60);
+  --input: oklch(0.27 0.008 60);
+  --ring: oklch(0.94 0.006 90);
+  --ink: 238 236 230;
+  color-scheme: dark;
+}
+
+/* Set for one frame while the theme flips (see components/theme-toggle.tsx) */
+.theme-switching,
+.theme-switching * {
+  transition: none !important;
 }
 
 @theme inline {
@@ -104,24 +137,6 @@
     -webkit-text-fill-color: transparent;
   }
 
-  .marquee {
-    animation: marquee 30s linear infinite;
-  }
-
-  .marquee-reverse {
-    animation: marquee-reverse 25s linear infinite;
-  }
-
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  @keyframes marquee-reverse {
-    0% { transform: translateX(-50%); }
-    100% { transform: translateX(0); }
-  }
-
   .line-reveal {
     clip-path: inset(0 100% 0 0);
     animation: line-reveal 0.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
@@ -131,37 +146,41 @@
     to { clip-path: inset(0 0 0 0); }
   }
 
-  .animate-char-in {
-    animation: char-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    opacity: 0;
-    filter: blur(6px);
-    transform: translateY(40%);
+  /* Scrollable but with no visible scrollbar (e.g. the experience tabs) */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 
-  @keyframes char-in {
-    0% {
+  /* Intro screen: hidden before paint for visitors who've seen it */
+  html[data-intro-seen] #intro {
+    display: none;
+  }
+
+  .intro-word {
+    animation: intro-word 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes intro-word {
+    from {
       opacity: 0;
-      filter: blur(6px);
-      transform: translateY(40%);
+      transform: translateY(30%);
     }
-    100% {
+    to {
       opacity: 1;
-      filter: blur(0);
       transform: translateY(0);
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .animate-char-in {
-      animation: none;
-      opacity: 1;
-      filter: none;
-      transform: none;
+    .intro-word {
+      animation-name: intro-fade;
     }
-
-    .marquee,
-    .marquee-reverse {
-      animation: none;
+    @keyframes intro-fade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
   }
 

@@ -5,7 +5,7 @@ import { AnimatedWave } from "./animated-wave";
 
 const footerLinks = {
   Sitemap: [
-    { name: "Expertise", href: "#features" },
+    { name: "Case studies", href: "#case-studies" },
     { name: "Work", href: "#work" },
     { name: "Experience", href: "#experience" },
     { name: "FAQ", href: "#faq" },
@@ -47,8 +47,8 @@ export function FooterSection() {
                 <span className="text-foreground">.</span>
               </a>
               <p className="text-muted-foreground leading-relaxed mb-8 max-w-xs">
-                Full-stack developer building practical web platforms and internal
-                tools that solve real operational problems.
+                Software engineer in Addis Ababa. I build backend systems,
+                real-time apps, and the internal tools that run on them.
               </p>
 
               <div className="space-y-2">

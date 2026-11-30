@@ -9,12 +9,9 @@ const roles = [
     title: "Software Engineer & Technical Point of Contact",
     company: "Addis Ababa Islamic Affairs Supreme Council (AAIASC) • Addis Ababa, Ethiopia",
     points: [
-      "Full-time engineer and the council's technical point of contact, owning design and delivery of two internal platforms.",
-      "Government service delivery platform: architected a NestJS microservices system — API Gateway plus Workflow and Apps services — in a Turborepo/Bun monorepo with low-latency NATS RPC.",
-      "Built async BullMQ/Redis pipelines, automated email workflows (Nodemailer, React Email), and MinIO storage; containerized MongoDB, PostgreSQL, Redis, NATS, and MinIO with GitHub Actions CI/CD. Raised coverage from 70% to 97%+ via Jest/Supertest E2E on isolated Docker databases.",
-      "Internal Slack-style communications platform: built real-time chat with NestJS, Socket.IO, Next.js, and Prisma/PostgreSQL — threads, mentions, read receipts, and LiveKit video/audio calls.",
-      "Designed a zero-knowledge E2EE layer: client-encrypted key vaults from recovery mnemonics, QR cross-device key pairing, and a migration to Matrix's vodozemac/Megolm crypto; closed a key-substitution MITM risk.",
-      "Shipped Tauri desktop and mobile clients, added MFA, email OTPs, and an append-only audit log, and built a secure media pipeline (ClamAV, Sharp, FFmpeg).",
+      "Full-time engineer and the council's technical point of contact. I own the design and delivery of its two internal platforms.",
+      "Service delivery platform: NestJS microservices over NATS, BullMQ jobs on Redis, and test coverage raised from 70% to over 97%.",
+      "Encrypted team chat: real-time messaging and calls with end-to-end encryption on vodozemac/Megolm, MFA, an append-only audit log, and Tauri desktop and mobile apps.",
     ],
   },
   {
@@ -34,7 +31,7 @@ const roles = [
     title: "Software Engineer, Co-founder",
     company: "Evergreen Technologies • Addis Ababa, Ethiopia",
     points: [
-      "Led front-end development across 3 client projects — responsive UIs, API integration, optimized load times.",
+      "Led front-end development on 3 client projects: responsive UIs, API integration, and faster load times.",
       "Integrated Odoo ERP into two projects using Django as the backend, improving scalability and system performance.",
     ],
   },
@@ -56,6 +53,45 @@ export function ExperienceSection() {
   const [activeTab, setActiveTab] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  // Which edges of the tab row have tabs hidden past them
+  const [overflow, setOverflow] = useState({ left: false, right: false });
+
+  const updateOverflow = () => {
+    const el = tabsRef.current;
+    if (!el) return;
+    const left = el.scrollLeft > 1;
+    const right = el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
+    setOverflow((prev) => (prev.left === left && prev.right === right ? prev : { left, right }));
+  };
+
+  useEffect(() => {
+    updateOverflow();
+    const el = tabsRef.current;
+    if (!el) return;
+    const resizeObserver = new ResizeObserver(updateOverflow);
+    resizeObserver.observe(el);
+    return () => resizeObserver.disconnect();
+  }, []);
+
+  const selectTab = (idx: number, button: HTMLButtonElement) => {
+    setActiveTab(idx);
+    // Bring a half-hidden tab fully into view. Only the row scrolls;
+    // scrollIntoView could also move the page vertically
+    const el = tabsRef.current;
+    if (!el) return;
+    const pad = 24;
+    if (button.offsetLeft < el.scrollLeft) {
+      el.scrollTo({ left: button.offsetLeft - pad, behavior: "smooth" });
+    } else if (button.offsetLeft + button.offsetWidth > el.scrollLeft + el.clientWidth) {
+      el.scrollTo({ left: button.offsetLeft + button.offsetWidth - el.clientWidth + pad, behavior: "smooth" });
+    }
+  };
+
+  // Fade whichever edge has more tabs past it, instead of a scrollbar
+  const fadeLeft = overflow.left ? "transparent, black 48px" : "black, black";
+  const fadeRight = overflow.right ? "black calc(100% - 48px), transparent" : "black, black";
+  const tabsMask = `linear-gradient(to right, ${fadeLeft}, ${fadeRight})`;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -89,21 +125,10 @@ export function ExperienceSection() {
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
               Where I&apos;ve been building.
             </h2>
-            <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-              Internships, a co-founded studio, and shipped client work across AI
-              research, ERP integration, and fintech frontends.
+            <p className="text-xl text-muted-foreground leading-relaxed">
+              Before AAIASC: AI research at iCog Labs, a studio I co-founded, and a
+              fintech frontend at Eskalate.
             </p>
-
-            <div className="grid grid-cols-2 gap-6">
-              <div>
-                <h3 className="font-medium mb-1">4 roles</h3>
-                <p className="text-sm text-muted-foreground">Across gov platforms, AI, ERP, and fintech.</p>
-              </div>
-              <div>
-                <h3 className="font-medium mb-1">Point of contact</h3>
-                <p className="text-sm text-muted-foreground">Technical lead at AAIASC.</p>
-              </div>
-            </div>
           </div>
 
           {/* Right: Tabbed panel */}
@@ -114,12 +139,27 @@ export function ExperienceSection() {
           >
             <div className="border border-foreground/10">
               {/* Tabs */}
-              <div className="flex items-center border-b border-foreground/10 overflow-x-auto">
+              {/* Border on the wrapper so the edge fade doesn't fade it too.
+                  overflow-hidden clips the extra bottom padding below, which is
+                  where any scrollbar the browser still draws ends up */}
+              <div className="border-b border-foreground/10 overflow-hidden">
+              <div
+                ref={tabsRef}
+                onScroll={updateOverflow}
+                className="no-scrollbar relative flex items-center overflow-x-auto"
+                style={{
+                  maskImage: tabsMask,
+                  WebkitMaskImage: tabsMask,
+                  scrollbarWidth: "none",
+                  paddingBottom: 20,
+                  marginBottom: -20,
+                }}
+              >
                 {roles.map((role, idx) => (
                   <button
                     key={role.label}
                     type="button"
-                    onClick={() => setActiveTab(idx)}
+                    onClick={(e) => selectTab(idx, e.currentTarget)}
                     className={`px-6 py-4 text-sm font-mono whitespace-nowrap transition-colors relative ${
                       activeTab === idx ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                     }`}
@@ -128,6 +168,7 @@ export function ExperienceSection() {
                     {activeTab === idx && <span className="absolute bottom-0 left-0 right-0 h-px bg-foreground" />}
                   </button>
                 ))}
+              </div>
               </div>
 
               {/* Panel */}
@@ -138,7 +179,7 @@ export function ExperienceSection() {
                 <ul className="space-y-4">
                   {active.points.map((point, i) => (
                     <li key={i} className="flex gap-3 text-foreground/80 leading-relaxed">
-                      <span className="text-foreground/40 mt-1.5 shrink-0">—</span>
+                      <span className="text-foreground/40 mt-1.5 shrink-0" aria-hidden="true">/</span>
                       <span>{point}</span>
                     </li>
                   ))}

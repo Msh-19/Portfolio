@@ -2,47 +2,47 @@
 
 import { useAsciiCanvas } from "./use-ascii-canvas";
 
-const chars = "·∘○◯◌●◉";
+const SPACING = 18;
+const MIN_RADIUS = 0.5;
+const MAX_RADIUS = 2.2;
 
 function drawWave(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
-  time: number
+  time: number,
+  ink: string
 ) {
-  ctx.font = "14px monospace";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-
-  const cols = Math.floor(width / 20);
-  const rows = Math.floor(height / 20);
+  const cols = Math.floor(width / SPACING);
+  const rows = Math.floor(height / SPACING);
   if (cols <= 0 || rows <= 0) return;
+
+  ctx.fillStyle = `rgb(${ink})`;
+  const cellW = width / cols;
+  const cellH = height / rows;
 
   for (let y = 0; y < rows; y++) {
     for (let x = 0; x < cols; x++) {
-      const px = (x + 0.5) * (width / cols);
-      const py = (y + 0.5) * (height / rows);
+      // Two slow, overlapping waves: one drifting sideways, one diagonal
+      const wave1 = Math.sin(x * 0.18 + time * 1.2) * Math.cos(y * 0.22 + time * 0.6);
+      const wave2 = Math.sin((x + y) * 0.09 + time * 0.9);
+      const level = ((wave1 + wave2) / 2 + 1) / 2; // 0..1
 
-      // Multiple wave interference
-      const wave1 = Math.sin(x * 0.2 + time * 2) * Math.cos(y * 0.15 + time);
-      const wave2 = Math.sin((x + y) * 0.1 + time * 1.5);
-      const wave3 = Math.cos(x * 0.1 - y * 0.1 + time * 0.8);
-
-      const combined = (wave1 + wave2 + wave3) / 3;
-      const normalized = (combined + 1) / 2;
-
-      const charIndex = Math.floor(normalized * (chars.length - 1));
-      const alpha = 0.15 + normalized * 0.5;
-
-      ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
-      ctx.fillText(chars[charIndex], px, py);
+      // Plain dots that change size and shade, instead of mixed glyphs
+      const radius = MIN_RADIUS + level * level * (MAX_RADIUS - MIN_RADIUS);
+      ctx.globalAlpha = 0.12 + level * 0.55;
+      ctx.beginPath();
+      ctx.arc((x + 0.5) * cellW, (y + 0.5) * cellH, radius, 0, Math.PI * 2);
+      ctx.fill();
     }
   }
+  ctx.globalAlpha = 1;
 }
 
 export function AnimatedWave() {
-  // Drawn once and held still: keeps the texture without adding motion
-  const canvasRef = useAsciiCanvas(drawWave, 0.03, { static: true });
+  // Slow drift; the hook pauses it off-screen and holds a still frame
+  // for reduced-motion users
+  const canvasRef = useAsciiCanvas(drawWave, 0.012);
 
   return (
     <canvas

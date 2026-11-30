@@ -9,7 +9,7 @@ import { siteConfig } from "@/lib/site"
 // and a static frame of the ASCII sphere.
 
 export const ogSize = { width: 1200, height: 630 }
-export const ogAlt = `${siteConfig.personName} — Software Engineer and Full-Stack Developer`
+export const ogAlt = `${siteConfig.personName}, software engineer building backends, real-time apps, and internal tools`
 
 const BG = "#faf9f6"
 const FG = "#15120f"
@@ -137,25 +137,13 @@ export async function renderOgImage() {
               color: MUTED,
             }}
           >
-            <div style={{ width: 12, height: 12, borderRadius: 999, backgroundColor: FG }} />
-            Available for new projects
+            <div style={{ width: 32, height: 1, backgroundColor: MUTED }} />
+            Software engineer, Addis Ababa
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", fontSize: 168, lineHeight: 0.9, letterSpacing: -4 }}>
             <div style={{ display: "flex" }}>I build</div>
-            <div style={{ display: "flex", position: "relative" }}>
-              <div
-                style={{
-                  position: "absolute",
-                  left: 0,
-                  right: 0,
-                  bottom: 4,
-                  height: 22,
-                  backgroundColor: "rgba(21,18,15,0.10)",
-                }}
-              />
-              software
-            </div>
+            <div style={{ display: "flex" }}>software.</div>
           </div>
 
           <div
@@ -171,7 +159,7 @@ export async function renderOgImage() {
             <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
               <div style={{ display: "flex", fontSize: 44 }}>{siteConfig.personName}.</div>
               <div style={{ display: "flex", fontFamily: "JetBrains Mono", fontSize: 20, color: MUTED }}>
-                Software Engineer · Full-Stack Developer
+                TypeScript · NestJS · Next.js
               </div>
             </div>
             <div style={{ display: "flex", fontFamily: "JetBrains Mono", fontSize: 20, color: MUTED, backgroundColor: BG, padding: "4px 0 4px 12px" }}>{host}</div>

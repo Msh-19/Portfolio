@@ -33,11 +33,10 @@ export function FaqSection() {
               FAQ
             </span>
             <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6">
-              Quick answers.
+              Questions people ask.
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed max-w-sm">
-              A short summary of the work I do, the technologies I use, and the
-              kinds of projects I help build.
+              If yours isn&apos;t here, ask it in the form below.
             </p>
           </div>
 

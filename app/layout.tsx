@@ -5,6 +5,8 @@ import { cn } from "@/lib/utils"
 import { Analytics } from '@vercel/analytics/react'
 import { ScheduleCard } from "@/components/schedule-card"
 import { StructuredData } from "@/components/structured-data"
+import { IntroScreen } from "@/components/intro-screen"
+import { introSeenScript, themeScript } from "@/lib/head-scripts"
 import { Toaster } from "sonner"
 import { siteConfig } from "@/lib/site"
 
@@ -104,12 +106,20 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: the inline script below may add
+    // data-intro-seen and the dark class to <html> before React hydrates
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <meta name="theme-color" content="#faf9f6" />
+        <script dangerouslySetInnerHTML={{ __html: themeScript + introSeenScript }} />
+        <noscript>
+          <style>{"#intro{display:none}"}</style>
+        </noscript>
+        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf9f6" />
+        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#141210" />
         <StructuredData />
       </head>
       <body className={cn(instrumentSans.variable, instrumentSerif.variable, jetbrainsMono.variable, "min-h-screen overflow-x-clip bg-background font-sans antialiased selection:bg-foreground/15 noise-overlay")}>
+        <IntroScreen />
         {children}
         <ScheduleCard />
         <Toaster

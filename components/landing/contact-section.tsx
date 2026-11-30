@@ -40,7 +40,7 @@ export function ContactSection() {
           <div
             className="absolute inset-0 opacity-10 pointer-events-none transition-opacity duration-300"
             style={{
-              background: `radial-gradient(600px circle at ${mousePosition.x}% ${mousePosition.y}%, rgba(0,0,0,0.15), transparent 40%)`,
+              background: `radial-gradient(600px circle at ${mousePosition.x}% ${mousePosition.y}%, rgb(var(--ink) / 0.15), transparent 40%)`,
             }}
           />
 
@@ -53,13 +53,13 @@ export function ContactSection() {
                   Contact
                 </span>
                 <h2 className="text-4xl lg:text-6xl font-display tracking-tight mb-6 leading-[0.95]">
-                  Ready to build
+                  Working on
                   <br />
-                  something great?
+                  something like this?
                 </h2>
                 <p className="text-lg text-muted-foreground mb-10 leading-relaxed max-w-md">
-                  Have a project in mind? Tell me about it — your message comes
-                  straight to me. Or reach out on Telegram to talk it through.
+                  Send me a message here or on Telegram. I read every message
+                  myself.
                 </p>
 
                 <ContactForm />

@@ -2,9 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X, Download } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const navLinks = [
-  { name: "Expertise", href: "#features" },
+  { name: "Case studies", href: "#case-studies" },
   { name: "Work", href: "#work" },
   { name: "Experience", href: "#experience" },
   { name: "FAQ", href: "#faq" },
@@ -94,6 +95,7 @@ export function Navigation() {
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
+            <ThemeToggle className="w-8 h-8" />
             <a
               href="#contact"
               className={`text-foreground/70 hover:text-foreground transition-all duration-500 ${
@@ -116,7 +118,9 @@ export function Navigation() {
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile: theme toggle + menu button */}
+          <div className="md:hidden flex items-center gap-1">
+          <ThemeToggle className="w-10 h-10" />
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((open) => !open)}
@@ -131,6 +135,7 @@ export function Navigation() {
               <Menu className="w-6 h-6" aria-hidden="true" />
             )}
           </button>
+          </div>
         </div>
       </nav>
 

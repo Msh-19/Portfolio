@@ -62,23 +62,23 @@ export type FaqItem = {
 
 export const faqItems: FaqItem[] = [
   {
-    question: "What does Mohammed Shemim specialize in?",
+    question: "What do you work on?",
     answer:
-      "Mohammed Shemim is a software engineer focused on full-stack web development, AI integration, product implementation, and internal tools that solve operational problems.",
+      "Backend systems and internal platforms. Right now that's a NestJS microservices platform and an end-to-end encrypted chat app for the Addis Ababa Islamic Affairs Supreme Council.",
   },
   {
-    question: "What technologies does Mohammed Shemim use most often?",
+    question: "What's your main stack?",
     answer:
-      "His work is centered on TypeScript, React, Next.js, Node.js, Python, Go, cloud tooling, and AI-enabled application workflows.",
+      "TypeScript on both ends: NestJS and Node on the server, Next.js and React on the client, PostgreSQL and Redis for data. I also write Go and Python.",
   },
   {
-    question: "Is Mohammed Shemim available for freelance or contract work?",
+    question: "Do you take freelance or contract work?",
     answer:
-      "Yes. The portfolio indicates he is available for new projects and open to discussing product builds, platform work, and technical collaboration.",
+      "Yes, for scoped projects. Send me a message with what you're building and I'll tell you if I'm a good fit.",
   },
   {
-    question: "What kinds of projects are featured on this portfolio?",
+    question: "Where are you based?",
     answer:
-      "The featured work includes real-time communication software, AI document summarization, AI sentiment analysis, and dashboard-style product interfaces.",
+      "Addis Ababa, Ethiopia (UTC+3).",
   },
 ]

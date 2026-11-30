@@ -50,7 +50,8 @@ function drawTetrahedron(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
-  time: number
+  time: number,
+  ink: string
 ) {
   const centerX = width / 2;
   const centerY = height / 2;
@@ -119,7 +120,7 @@ function drawTetrahedron(
   // Draw points
   points.forEach((point) => {
     const alpha = 0.15 + (point.z + 1.5) * 0.25;
-    ctx.fillStyle = `rgba(0, 0, 0, ${Math.min(alpha, 0.9)})`;
+    ctx.fillStyle = `rgba(${ink}, ${Math.min(alpha, 0.9)})`;
     ctx.fillText(point.char, point.x, point.y);
   });
 }

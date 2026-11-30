@@ -1,7 +1,6 @@
 import { Navigation } from "@/components/landing/navigation"
 import { HeroSection } from "@/components/landing/hero-section"
-import { FeaturesSection } from "@/components/landing/features-section"
-import { ProcessSection } from "@/components/landing/process-section"
+import { CaseStudiesSection } from "@/components/landing/case-studies-section"
 import { WorkSection } from "@/components/landing/work-section"
 import { TechStackSection } from "@/components/landing/tech-stack-section"
 import { ExperienceSection } from "@/components/landing/experience-section"
@@ -16,11 +15,10 @@ export default function Home() {
     <main className="relative min-h-screen overflow-x-clip">
       <Navigation />
       <HeroSection />
-      <FeaturesSection />
-      <ProcessSection />
+      <CaseStudiesSection />
       <WorkSection />
-      <TechStackSection />
       <ExperienceSection />
+      <TechStackSection />
       <FaqSection />
       <ContactSection />
       <FooterSection />

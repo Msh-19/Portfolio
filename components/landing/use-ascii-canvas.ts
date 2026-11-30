@@ -6,8 +6,15 @@ type DrawFn = (
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
-  time: number
+  time: number,
+  ink: string
 ) => void;
+
+/** The theme's canvas colour as "r, g, b" (from the --ink CSS variable). */
+function readInk() {
+  const value = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
+  return value ? value.split(/\s+/).join(", ") : "0, 0, 0";
+}
 
 /**
  * Shared lifecycle for the ASCII canvas animations.
@@ -40,6 +47,7 @@ export function useAsciiCanvas(
     let time = 0;
     let frame = 0;
     let running = false;
+    let ink = readInk();
 
     const reduceMotion =
       isStatic ||
@@ -58,7 +66,7 @@ export function useAsciiCanvas(
     const renderFrame = () => {
       if (width > 0 && height > 0) {
         ctx.clearRect(0, 0, width, height);
-        drawRef.current(ctx, width, height, time);
+        drawRef.current(ctx, width, height, time, ink);
       }
       time += timeStep;
     };
@@ -95,7 +103,20 @@ export function useAsciiCanvas(
     });
     intersectionObserver.observe(canvas);
 
+    // Pick up light/dark switches (the theme lives on <html>'s class)
+    const themeObserver = new MutationObserver(() => {
+      const next = readInk();
+      if (next === ink) return;
+      ink = next;
+      if (!running) {
+        time -= timeStep; // redraw the same frame in the new colour
+        renderFrame();
+      }
+    });
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+
     return () => {
+      themeObserver.disconnect();
       stop();
       resizeObserver.disconnect();
       intersectionObserver.disconnect();

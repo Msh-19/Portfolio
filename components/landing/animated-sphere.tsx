@@ -8,7 +8,8 @@ function drawSphere(
   ctx: CanvasRenderingContext2D,
   width: number,
   height: number,
-  time: number
+  time: number,
+  ink: string
 ) {
   const centerX = width / 2;
   const centerY = height / 2;
@@ -57,7 +58,7 @@ function drawSphere(
   // Draw points
   points.forEach((point) => {
     const alpha = 0.2 + (point.z + 1) * 0.4;
-    ctx.fillStyle = `rgba(0, 0, 0, ${alpha})`;
+    ctx.fillStyle = `rgba(${ink}, ${alpha})`;
     ctx.fillText(point.char, point.x, point.y);
   });
 }
